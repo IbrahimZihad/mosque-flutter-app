@@ -68,6 +68,20 @@ String formatLongWeekday(String dateKey, String locale) {
   return capitalize(value);
 }
 
+String formatLongDate(String dateKey, String locale) {
+  final date = parseDateKey(dateKey);
+  final value = DateFormat('d MMMM yyyy', localeName(locale)).format(date);
+  return capitalize(value);
+}
+
+String formatFullDate(String dateKey, String locale) {
+  final date = parseDateKey(dateKey);
+  final value = DateFormat('EEEE d MMMM yyyy', localeName(locale)).format(date);
+  return capitalize(value);
+}
+
+String formatClockTime(DateTime wall) => '${pad2(wall.hour)}:${pad2(wall.minute)}';
+
 String formatMonthTitle(String monthKey, String locale) {
   final date = DateTime(
     int.parse(monthKey.substring(0, 4)),

@@ -11,12 +11,16 @@ class HijriDateInfo {
     required this.month,
     required this.year,
     required this.monthNameSv,
+    required this.monthNameEn,
   });
 
   final int day;
   final int month;
   final int year;
   final String monthNameSv;
+  final String monthNameEn;
+
+  String monthName(String locale) => locale == 'sv' ? monthNameSv : monthNameEn;
 }
 
 /// Port av webbplatsens bönetidslogik (src/lib/prayer-times.ts och dates.ts).
@@ -40,10 +44,25 @@ abstract final class PrayerService {
     'Dhu al-Hijjah',
   ];
 
+  static const _enHijriMonths = [
+    'Muharram',
+    'Safar',
+    "Rabi' al-Awwal",
+    "Rabi' al-Thani",
+    'Jumada al-Awwal',
+    'Jumada al-Thani',
+    'Rajab',
+    "Sha'ban",
+    'Ramadan',
+    'Shawwal',
+    "Dhu al-Qi'dah",
+    'Dhu al-Hijjah',
+  ];
+
   static final Map<String, ResolvedPrayerDay> _dayCache = {};
   static final Map<String, List<TimelinePrayer>> _timelineCache = {};
 
-  static int _pad(int value) => value.toString().padLeft(2, '0');
+  static String _pad(int value) => value.toString().padLeft(2, '0');
 
   static DateTime _lastSundayUtc(int year, int month) {
     final lastDay = DateTime.utc(year, month + 1, 0);
@@ -168,7 +187,7 @@ abstract final class PrayerService {
       isFriday: parseDateKey(dateKey).weekday == DateTime.friday,
       slots: slots,
       byKey: byKey,
-      jumuah: const JumuahTimes(
+      jumuah: JumuahTimes(
         khutbah: settings.khutbahTime,
         iqamah: settings.jumuahTime,
       ),
@@ -268,6 +287,7 @@ abstract final class PrayerService {
       month: value.hMonth,
       year: value.hYear,
       monthNameSv: _svHijriMonths[(value.hMonth - 1).clamp(0, 11)],
+      monthNameEn: _enHijriMonths[(value.hMonth - 1).clamp(0, 11)],
     );
   }
 
