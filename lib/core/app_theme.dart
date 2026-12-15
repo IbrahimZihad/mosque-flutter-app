@@ -152,17 +152,17 @@ abstract final class AppTheme {
         space: 1,
       ),
       cardTheme: CardTheme(
-        color: AppColors.midnightRoyalBlue.withValues(alpha: 0.55),
+        color: AppColors.midnightRoyalBlue.withOpacity(0.55),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: AppColors.antiqueGold.withValues(alpha: 0.35)),
+          side: BorderSide(color: AppColors.antiqueGold.withOpacity(0.35)),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.darkSlateBlue.withValues(alpha: 0.96),
-        indicatorColor: AppColors.antiqueGold.withValues(alpha: 0.18),
+        backgroundColor: AppColors.darkSlateBlue.withOpacity(0.96),
+        indicatorColor: AppColors.antiqueGold.withOpacity(0.18),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
@@ -186,7 +186,7 @@ abstract final class AppTheme {
       ),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: Colors.transparent,
-        indicatorColor: AppColors.antiqueGold.withValues(alpha: 0.18),
+        indicatorColor: AppColors.antiqueGold.withOpacity(0.18),
         selectedIconTheme: const IconThemeData(
           color: AppColors.luminousGold,
           size: 24,
@@ -211,7 +211,7 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.darkSlateBlue.withValues(alpha: 0.7),
+        fillColor: AppColors.darkSlateBlue.withOpacity(0.7),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
@@ -222,13 +222,13 @@ abstract final class AppTheme {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: AppColors.antiqueGold.withValues(alpha: 0.28),
+            color: AppColors.antiqueGold.withOpacity(0.28),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: AppColors.antiqueGold.withValues(alpha: 0.28),
+            color: AppColors.antiqueGold.withOpacity(0.28),
           ),
         ),
         focusedBorder: OutlineInputBorder(
@@ -267,7 +267,7 @@ abstract final class AppTheme {
           minimumSize: const Size(0, 44),
           padding: const EdgeInsets.symmetric(horizontal: 18),
           side: BorderSide(
-            color: AppColors.antiqueGold.withValues(alpha: 0.4),
+            color: AppColors.antiqueGold.withOpacity(0.4),
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -305,9 +305,9 @@ abstract final class AppTheme {
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.midnightRoyalBlue.withValues(alpha: 0.6),
-        selectedColor: AppColors.antiqueGold.withValues(alpha: 0.2),
-        side: BorderSide(color: AppColors.antiqueGold.withValues(alpha: 0.35)),
+        backgroundColor: AppColors.midnightRoyalBlue.withOpacity(0.6),
+        selectedColor: AppColors.antiqueGold.withOpacity(0.2),
+        side: BorderSide(color: AppColors.antiqueGold.withOpacity(0.35)),
         labelStyle: const TextStyle(
           color: AppColors.ivoryWhite,
           fontSize: 12,
@@ -324,7 +324,7 @@ abstract final class AppTheme {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.antiqueGold.withValues(alpha: 0.4)),
+          side: BorderSide(color: AppColors.antiqueGold.withOpacity(0.4)),
         ),
       ),
       dialogTheme: DialogTheme(
@@ -332,7 +332,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: AppColors.antiqueGold.withValues(alpha: 0.4)),
+          side: BorderSide(color: AppColors.antiqueGold.withOpacity(0.4)),
         ),
       ),
       drawerTheme: const DrawerThemeData(
