@@ -21,7 +21,7 @@ String addMonthsToKey(String dateKey, int months) {
   final first = DateTime(date.year, date.month + months, 1);
   final lastDay = DateTime(first.year, first.month + 1, 0).day;
   return dateKeyOf(
-    DateTime(first.year, first.month, date.day.clamp(1, lastDay)),
+    DateTime(first.year, first.month, date.day.clamp(1, lastDay).toInt()),
   );
 }
 
@@ -113,7 +113,7 @@ String formatSek(num value, String locale) => '${formatNumber(value, locale)} kr
 
 int campaignProgress(num current, num goal) {
   if (goal <= 0) return 0;
-  return ((current / goal) * 100).round().clamp(0, 100);
+  return ((current / goal) * 100).round().clamp(0, 100).toInt();
 }
 
 String excerpt(String value, [int maxLength = 180]) {
