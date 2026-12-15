@@ -257,6 +257,60 @@ class LabelChip extends StatelessWidget {
   }
 }
 
+class AdaptiveGrid extends StatelessWidget {
+  const AdaptiveGrid({
+    super.key,
+    required this.children,
+    this.phoneColumns = 1,
+    this.tabletColumns = 2,
+    this.desktopColumns = 3,
+    this.spacing = 16,
+    this.runSpacing = 16,
+  });
+
+  final List<Widget> children;
+  final int phoneColumns;
+  final int tabletColumns;
+  final int desktopColumns;
+  final double spacing;
+  final double runSpacing;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final columns = width >= 1000
+            ? desktopColumns
+            : width >= 660
+                ? tabletColumns
+                : phoneColumns;
+        if (columns <= 1) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < children.length; i++) ...[
+                if (i > 0) SizedBox(height: runSpacing),
+                children[i],
+              ],
+            ],
+          );
+        }
+        final itemWidth =
+            (width - spacing * (columns - 1)) / columns;
+        return Wrap(
+          spacing: spacing,
+          runSpacing: runSpacing,
+          children: [
+            for (final child in children)
+              SizedBox(width: itemWidth, child: child),
+          ],
+        );
+      },
+    );
+  }
+}
+
 /// Mjuk inblending när en sida visas första gången.
 class PageEnter extends StatefulWidget {
   const PageEnter({super.key, required this.child});
