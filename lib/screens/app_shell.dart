@@ -116,7 +116,13 @@ class _AppShellState extends State<AppShell> {
               Expanded(
                 child: IndexedStack(
                   index: _destination.index,
-                  children: screens,
+                  children: [
+                    for (var index = 0; index < screens.length; index++)
+                      ExcludeSemantics(
+                        excluding: index != _destination.index,
+                        child: screens[index],
+                      ),
+                  ],
                 ),
               ),
             ],
