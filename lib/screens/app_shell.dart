@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../core/app_colors.dart';
 import '../core/app_destination.dart';
 import '../core/app_scope.dart';
-import '../core/app_theme.dart';
 import '../core/responsive.dart';
 import '../l10n/app_strings.dart';
 import '../widgets/language_toggle.dart';

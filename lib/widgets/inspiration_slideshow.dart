@@ -82,7 +82,7 @@ class _InspirationSlideshowState extends State<InspirationSlideshow> {
 
   @override
   Widget build(BuildContext context) {
-    final items = SiteContent.inspiration;
+    const items = SiteContent.inspiration;
     if (items.isEmpty) return const SizedBox.shrink();
     final active = items[_active.clamp(0, items.length - 1)];
     final t = widget.strings.home;

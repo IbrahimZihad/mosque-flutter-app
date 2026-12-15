@@ -1,30 +1,84 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:halmstad_moske/main.dart';
+import 'package:halmstad_moske/core/app_controller.dart';
+import 'package:halmstad_moske/core/app_scope.dart';
+import 'package:halmstad_moske/core/app_theme.dart';
+import 'package:halmstad_moske/core/formatters.dart';
+import 'package:halmstad_moske/data/prayer_service.dart';
+import 'package:halmstad_moske/models/prayer.dart';
+import 'package:halmstad_moske/screens/more_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('formatters', () {
+    test('formats date keys and month arithmetic', () {
+      expect(dateKeyOf(DateTime(2026, 1, 5)), '2026-01-05');
+      expect(addMonthsToKey('2026-01-31', 1), '2026-02-28');
+      expect(addDaysToKey('2026-12-31', 1), '2027-01-01');
+      expect(daysInMonth('2026-02'), 28);
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('fills templates and computes campaign progress', () {
+      expect(fill('Hej {name}', {'name': 'Amina'}), 'Hej Amina');
+      expect(fill('{a} + {b}', {'a': 1, 'b': 2}), '1 + 2');
+      expect(campaignProgress(62500, 150000), 42);
+      expect(campaignProgress(10, 0), 0);
+    });
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  group('PrayerService', () {
+    test('uses the mosque reference timetable and iqamah offsets', () {
+      final day = PrayerService.resolveDay('2026-11-01');
+      expect(day.byKey[PrayerKey.fajr]!.adhan, '05:30');
+      expect(day.byKey[PrayerKey.fajr]!.iqamah, '05:45');
+      expect(day.byKey[PrayerKey.dhuhr]!.iqamah, '12:02');
+      expect(day.byKey[PrayerKey.maghrib]!.iqamah, '16:31');
+      expect(day.byKey[PrayerKey.isha]!.iqamah, '18:14');
+      expect(day.byKey[PrayerKey.sunrise]!.iqamah, isNull);
+    });
+
+    test('replaces Friday dhuhr with Jumu\u2019ah in the timeline', () {
+      final timeline = PrayerService.timeline('2026-11-06', 1);
+      expect(timeline.any((item) => item.key == TimelineKey.dhuhr), isFalse);
+      final jumuah =
+          timeline.firstWhere((item) => item.key == TimelineKey.jumuah);
+      expect(jumuah.time, '12:15');
+      expect(jumuah.khutbah, '12:00');
+    });
+
+    test('applies European Stockholm summer time manually', () {
+      expect(
+        PrayerService.wallTimeOf(DateTime.utc(2026, 7, 1, 12)).hour,
+        14,
+      );
+      expect(
+        PrayerService.wallTimeOf(DateTime.utc(2026, 1, 1, 12)).hour,
+        13,
+      );
+    });
+  });
+
+  testWidgets('More screen switches language through AppController',
+      (WidgetTester tester) async {
+    final controller = AppController.inMemory();
+    await tester.pumpWidget(
+      AppScope(
+        controller: controller,
+        child: MaterialApp(
+          theme: AppTheme.dark(),
+          home: MoreScreen(onNavigate: (_) {}),
+        ),
+      ),
+    );
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Mer'), findsOneWidget);
+    expect(find.text('Kontakt & besök'), findsOneWidget);
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('More'), findsOneWidget);
+    expect(find.text('Contact & visit'), findsOneWidget);
   });
 }

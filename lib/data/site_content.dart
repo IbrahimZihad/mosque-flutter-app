@@ -11,7 +11,7 @@ abstract final class SiteContent {
 
   static final List<Announcement> announcements = () {
     final now = DateTime.now();
-    final day = const Duration(days: 1);
+    const day = Duration(days: 1);
     return [
       Announcement(
         id: 'ramadan-opening-hours',

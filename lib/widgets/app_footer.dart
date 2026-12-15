@@ -5,7 +5,6 @@ import '../core/app_colors.dart';
 import '../core/app_destination.dart';
 import '../core/app_scope.dart';
 import '../data/site_content.dart';
-import 'glass_panel.dart';
 import 'page_layout.dart';
 import 'site_logo.dart';
 
@@ -36,7 +35,7 @@ class AppFooter extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SiteLogo(height: 58, width: 190),
+                    const SiteLogo(height: 58, width: 190),
                     const SizedBox(height: 14),
                     Text(
                       footer.congregation,
