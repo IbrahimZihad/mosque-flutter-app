@@ -97,9 +97,8 @@ class _AnnouncementCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final startKey = item.startsAt == null
-        ? null
-        : dateKeyOf(item.startsAt!.toLocal());
+    final startKey =
+        item.startsAt == null ? null : dateKeyOf(item.startsAt!.toLocal());
     final endKey =
         item.endsAt == null ? null : dateKeyOf(item.endsAt!.toLocal());
     final paragraphs = item

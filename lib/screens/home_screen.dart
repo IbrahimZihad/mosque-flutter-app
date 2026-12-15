@@ -190,7 +190,8 @@ class _HomeHero extends StatelessWidget {
           });
 
     final countdown = _CountdownCard(
-      countdown: next == null ? '--:--:--' : formatDurationFromSeconds(remaining),
+      countdown:
+          next == null ? '--:--:--' : formatDurationFromSeconds(remaining),
       nextLine: nextLine,
       label: strings.home.countdownEyebrow,
     );
@@ -545,9 +546,8 @@ class _PrayerTiles extends StatelessWidget {
           children: [
             for (final tile in tiles)
               SizedBox(
-                width: tile.fullWidthOnPhone && columns == 2
-                    ? width
-                    : tileWidth,
+                width:
+                    tile.fullWidthOnPhone && columns == 2 ? width : tileWidth,
                 child: GlassPanel(
                   padding: const EdgeInsets.all(12),
                   radius: 14,

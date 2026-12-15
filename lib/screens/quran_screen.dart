@@ -144,8 +144,7 @@ class _QuranScreenState extends State<QuranScreen> {
                       strings: strings,
                       locale: locale,
                       showTransliteration: controller.transliteration,
-                      onTransliterationChanged:
-                          controller.setTransliteration,
+                      onTransliterationChanged: controller.setTransliteration,
                       sizeIndex: controller.quranTextScale,
                       onSizeIndexChanged: controller.setQuranTextScale,
                       audioKey: _audioKey,
@@ -773,9 +772,7 @@ class QuranAudioPlayerState extends State<QuranAudioPlayer> {
     final url = ayah.audioUrl;
     if (url == null) return;
 
-    if (index == _activeIndex &&
-        _player.audioSource != null &&
-        !_error) {
+    if (index == _activeIndex && _player.audioSource != null && !_error) {
       if (_player.playing) {
         await _player.pause();
       } else {
@@ -960,8 +957,7 @@ class QuranAudioPlayerState extends State<QuranAudioPlayer> {
                             : (value) {
                                 _player.seek(
                                   Duration(
-                                    milliseconds:
-                                        (value * durationMs).round(),
+                                    milliseconds: (value * durationMs).round(),
                                   ),
                                 );
                               },

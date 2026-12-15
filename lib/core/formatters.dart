@@ -32,7 +32,8 @@ int daysInMonth(String monthKey) {
 
 int weekdayOf(String dateKey) => parseDateKey(dateKey).weekday % 7;
 
-bool isFridayKey(String dateKey) => parseDateKey(dateKey).weekday == DateTime.friday;
+bool isFridayKey(String dateKey) =>
+    parseDateKey(dateKey).weekday == DateTime.friday;
 
 String mondayOfWeek(String dateKey) {
   final date = parseDateKey(dateKey);
@@ -51,14 +52,15 @@ String localeName(String locale) => locale == 'sv' ? 'sv_SE' : 'en_GB';
 
 String formatShortDate(String dateKey, String locale) {
   final date = parseDateKey(dateKey);
-  return DateFormat('d MMM', localeName(locale)).format(date).replaceAll('.', '');
+  return DateFormat('d MMM', localeName(locale))
+      .format(date)
+      .replaceAll('.', '');
 }
 
 String formatWeekday(String dateKey, String locale) {
   final date = parseDateKey(dateKey);
-  final value = DateFormat('EEE', localeName(locale))
-      .format(date)
-      .replaceAll('.', '');
+  final value =
+      DateFormat('EEE', localeName(locale)).format(date).replaceAll('.', '');
   return capitalize(value);
 }
 
@@ -80,7 +82,8 @@ String formatFullDate(String dateKey, String locale) {
   return capitalize(value);
 }
 
-String formatClockTime(DateTime wall) => '${pad2(wall.hour)}:${pad2(wall.minute)}';
+String formatClockTime(DateTime wall) =>
+    '${pad2(wall.hour)}:${pad2(wall.minute)}';
 
 String formatMonthTitle(String monthKey, String locale) {
   final date = DateTime(
@@ -123,7 +126,8 @@ String formatNumber(num value, String locale) {
   return NumberFormat.decimalPattern(localeName(locale)).format(value);
 }
 
-String formatSek(num value, String locale) => '${formatNumber(value, locale)} kr';
+String formatSek(num value, String locale) =>
+    '${formatNumber(value, locale)} kr';
 
 int campaignProgress(num current, num goal) {
   if (goal <= 0) return 0;

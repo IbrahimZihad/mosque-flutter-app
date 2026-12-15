@@ -177,10 +177,8 @@ abstract final class SiteContent {
       id: 'quran-23-118',
       kind: InspirationKind.ayah,
       arabic: 'وَقُل رَّبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ',
-      sv:
-          'Och säg: ”Herre, förlåt och förbarma Dig; Du är den barmhärtigaste av alla.”',
-      en:
-          'And say: “My Lord, forgive and have mercy, and You are the best of the merciful.”',
+      sv: 'Och säg: ”Herre, förlåt och förbarma Dig; Du är den barmhärtigaste av alla.”',
+      en: 'And say: “My Lord, forgive and have mercy, and You are the best of the merciful.”',
       referenceSv: 'Koranen 23:118',
       referenceEn: 'Quran 23:118',
     ),
@@ -189,10 +187,8 @@ abstract final class SiteContent {
       kind: InspirationKind.ayah,
       arabic:
           'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-      sv:
-          'Herre, ge oss det goda i denna värld och det goda i det kommande livet, och skydda oss från Eldens straff.',
-      en:
-          'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.',
+      sv: 'Herre, ge oss det goda i denna värld och det goda i det kommande livet, och skydda oss från Eldens straff.',
+      en: 'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.',
       referenceSv: 'Koranen 2:201',
       referenceEn: 'Quran 2:201',
     ),
@@ -201,8 +197,7 @@ abstract final class SiteContent {
       kind: InspirationKind.ayah,
       arabic: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
       sv: 'Gud är oss nog, och Han är den bäste beskyddaren.',
-      en:
-          'Sufficient for us is Allah, and He is the best Disposer of affairs.',
+      en: 'Sufficient for us is Allah, and He is the best Disposer of affairs.',
       referenceSv: 'Koranen 3:173',
       referenceEn: 'Quran 3:173',
     ),
@@ -219,10 +214,8 @@ abstract final class SiteContent {
       id: 'quran-17-24',
       kind: InspirationKind.ayah,
       arabic: 'رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
-      sv:
-          'Herre, förbarma Dig över dem, så som de tog hand om mig när jag var liten.',
-      en:
-          'My Lord, have mercy upon them as they brought me up when I was small.',
+      sv: 'Herre, förbarma Dig över dem, så som de tog hand om mig när jag var liten.',
+      en: 'My Lord, have mercy upon them as they brought me up when I was small.',
       referenceSv: 'Koranen 17:24',
       referenceEn: 'Quran 17:24',
     ),
@@ -238,11 +231,10 @@ abstract final class SiteContent {
     InspirationItem(
       id: 'quran-21-87',
       kind: InspirationKind.ayah,
-      arabic: 'لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ',
-      sv:
-          'Det finns ingen gud utom Du! Lovad vare Du! Jag har sannerligen gjort orätt.',
-      en:
-          'There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.',
+      arabic:
+          'لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ',
+      sv: 'Det finns ingen gud utom Du! Lovad vare Du! Jag har sannerligen gjort orätt.',
+      en: 'There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.',
       referenceSv: 'Koranen 21:87',
       referenceEn: 'Quran 21:87',
     ),
@@ -259,10 +251,8 @@ abstract final class SiteContent {
       id: 'quran-94-5-6',
       kind: InspirationKind.ayah,
       arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-      sv:
-          'Sannerligen, med svårigheten kommer lättnad – ja, med svårigheten kommer lättnad.',
-      en:
-          'For indeed, with hardship comes ease. Indeed, with hardship comes ease.',
+      sv: 'Sannerligen, med svårigheten kommer lättnad – ja, med svårigheten kommer lättnad.',
+      en: 'For indeed, with hardship comes ease. Indeed, with hardship comes ease.',
       referenceSv: 'Koranen 94:5–6',
       referenceEn: 'Quran 94:5–6',
     ),
@@ -271,10 +261,8 @@ abstract final class SiteContent {
       kind: InspirationKind.darood,
       arabic:
           'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
-      sv:
-          'O Allah, sänd Din välsignelse över Muhammad och Muhammads familj, så som Du välsignade Ibrahim och Ibrahims familj. Du är lovprisad och ärad.',
-      en:
-          'O Allah, send Your blessings upon Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy, Most Glorious.',
+      sv: 'O Allah, sänd Din välsignelse över Muhammad och Muhammads familj, så som Du välsignade Ibrahim och Ibrahims familj. Du är lovprisad och ärad.',
+      en: 'O Allah, send Your blessings upon Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy, Most Glorious.',
       referenceSv: 'Salawat Ibrahimiyyah • Sahih al-Bukhari 3370',
       referenceEn: 'Salawat Ibrahimiyyah • Sahih al-Bukhari 3370',
     ),
@@ -283,19 +271,17 @@ abstract final class SiteContent {
       kind: InspirationKind.dua,
       arabic: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
       sv: 'O Allah, Du är förlåtande och Du älskar förlåtelse – förlåt mig.',
-      en:
-          'O Allah, You are Most Forgiving, and You love forgiveness; so forgive me.',
+      en: 'O Allah, You are Most Forgiving, and You love forgiveness; so forgive me.',
       referenceSv: 'Sunan at-Tirmidhi 3513',
       referenceEn: 'Sunan at-Tirmidhi 3513',
     ),
     InspirationItem(
       id: 'dua-allahumma-ainni',
       kind: InspirationKind.dua,
-      arabic: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
-      sv:
-          'O Allah, hjälp mig att minnas Dig, att tacka Dig och att dyrka Dig på bästa sätt.',
-      en:
-          'O Allah, help me to remember You, to thank You, and to worship You in the best manner.',
+      arabic:
+          'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
+      sv: 'O Allah, hjälp mig att minnas Dig, att tacka Dig och att dyrka Dig på bästa sätt.',
+      en: 'O Allah, help me to remember You, to thank You, and to worship You in the best manner.',
       referenceSv: 'Sunan Abi Dawud 1522',
       referenceEn: 'Sunan Abi Dawud 1522',
     ),

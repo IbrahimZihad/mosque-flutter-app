@@ -206,7 +206,8 @@ class _ContactScreenState extends State<ContactScreen> {
                         onOpenPrivacy: () =>
                             widget.onNavigate(AppDestination.privacy),
                       );
-                final aside = _ContactAside(strings: strings, onNavigate: widget.onNavigate);
+                final aside = _ContactAside(
+                    strings: strings, onNavigate: widget.onNavigate);
 
                 if (constraints.maxWidth >= 980) {
                   return Row(

@@ -403,7 +403,8 @@ class _BottomBar extends StatelessWidget {
       ),
       padding: EdgeInsets.only(bottom: safe),
       child: NavigationBar(
-        selectedIndex: selectedIndex < 0 ? destinations.length - 1 : selectedIndex,
+        selectedIndex:
+            selectedIndex < 0 ? destinations.length - 1 : selectedIndex,
         onDestinationSelected: (index) => onSelected(destinations[index]),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: [

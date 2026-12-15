@@ -787,8 +787,7 @@ class AppStrings {
       eyebrow: 'Koranens budskap',
       title: 'Koranen',
       subtitle: 'Utvalda suror med arabisk text och svensk översättning.',
-      credit:
-          'Svensk tolkning av Mohammed Knut Bernström (Koranens budskap).',
+      credit: 'Svensk tolkning av Mohammed Knut Bernström (Koranens budskap).',
       translationNote:
           'Översättningen återges med tillstånd som citat i undervisningssyfte.',
       selectedSurahs: 'Utvalda Suror',
@@ -871,8 +870,7 @@ class AppStrings {
       guide1: 'Skor tas av i entréhallen och placeras på skohyllorna.',
       guide2:
           'Vårdad och bekväm klädsel rekommenderas; huvudbonad finns att låna.',
-      guide3:
-          'Fotografering är välkommen i samråd med värden efter visningen.',
+      guide3: 'Fotografering är välkommen i samråd med värden efter visningen.',
       formTitle: 'Skicka ett meddelande',
       name: 'Namn',
       email: 'E-post',
@@ -1044,8 +1042,7 @@ class AppStrings {
     more: MoreStrings(
       eyebrow: 'Meny',
       title: 'Mer',
-      subtitle:
-          'Allt som inte får plats i bottenmenyn – samlat på ett ställe.',
+      subtitle: 'Allt som inte får plats i bottenmenyn – samlat på ett ställe.',
       language: 'Språk',
       languageNote: 'Appen är tillgänglig på svenska och engelska.',
       about: 'Om appen',
@@ -1253,8 +1250,7 @@ class AppStrings {
           "Every contribution goes directly to the mosque's daily operations, education and community.",
       quickGift: 'Donate to the mosque',
       donateCta: 'Donate via Swish',
-      donateInfo:
-          'Choose Swish or Bankgiro to support the mosque directly.',
+      donateInfo: 'Choose Swish or Bankgiro to support the mosque directly.',
       recipient: 'Recipient: {name}',
       copySwish: 'Copy Swish number',
       copyBankgiro: 'Copy Bankgiro',
@@ -1286,7 +1282,8 @@ class AppStrings {
       openingHours:
           'Opening hours: Daily from 30 minutes before Fajr until 30 minutes after Isha.',
       visitorGuide: 'Visitor guide for guests & school classes',
-      guide1: 'Shoes are removed in the entrance hall and placed on the shoe racks.',
+      guide1:
+          'Shoes are removed in the entrance hall and placed on the shoe racks.',
       guide2:
           'Modest, comfortable clothing is recommended; headscarves are available to borrow.',
       guide3:

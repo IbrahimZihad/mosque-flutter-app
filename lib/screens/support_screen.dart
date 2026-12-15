@@ -427,7 +427,8 @@ class _CampaignCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = campaignProgress(campaign.currentAmount, campaign.goalAmount);
+    final progress =
+        campaignProgress(campaign.currentAmount, campaign.goalAmount);
     return GlassPanel(
       padding: const EdgeInsets.all(20),
       child: Column(

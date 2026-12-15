@@ -112,7 +112,8 @@ class AppFooter extends StatelessWidget {
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () => onNavigate(AppDestination.support),
-                    icon: const Icon(Icons.volunteer_activism_outlined, size: 18),
+                    icon:
+                        const Icon(Icons.volunteer_activism_outlined, size: 18),
                     label: Text(strings.common.donate),
                   ),
                 ],

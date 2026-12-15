@@ -296,8 +296,7 @@ class AdaptiveGrid extends StatelessWidget {
             ],
           );
         }
-        final itemWidth =
-            (width - spacing * (columns - 1)) / columns;
+        final itemWidth = (width - spacing * (columns - 1)) / columns;
         return Wrap(
           spacing: spacing,
           runSpacing: runSpacing,
@@ -334,7 +333,8 @@ class _PageEnterState extends State<PageEnter> {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     if (reduceMotion) return widget.child;
     return AnimatedOpacity(
       opacity: _visible ? 1 : 0,

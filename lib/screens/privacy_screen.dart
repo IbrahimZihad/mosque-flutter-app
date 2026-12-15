@@ -65,8 +65,7 @@ class PrivacyScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   );
                   final button = ElevatedButton.icon(
-                    onPressed: () =>
-                        onNavigate(AppDestination.contact),
+                    onPressed: () => onNavigate(AppDestination.contact),
                     icon: const Icon(Icons.mail_outline, size: 17),
                     label: Text(strings.contact.title),
                   );

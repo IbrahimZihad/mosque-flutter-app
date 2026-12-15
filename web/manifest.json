@@ -1,12 +1,13 @@
 {
-    "name": "halmstad_moske",
-    "short_name": "halmstad_moske",
+    "name": "Halmstads Moské",
+    "short_name": "Halmstads Moské",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#07142B",
+    "theme_color": "#07142B",
+    "description": "Bönetider, Koranen och verksamhet i Halmstads Moské.",
+    "lang": "sv",
+    "categories": ["lifestyle", "education"],
     "prefer_related_applications": false,
     "icons": [
         {

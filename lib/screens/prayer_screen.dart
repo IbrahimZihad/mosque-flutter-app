@@ -101,17 +101,15 @@ class _PrayerScreenState extends State<PrayerScreen> {
     ];
     final csv = rows
         .map(
-          (row) => row
-              .map((value) => '"${value.replaceAll('"', '""')}"')
-              .join(','),
+          (row) =>
+              row.map((value) => '"${value.replaceAll('"', '""')}"').join(','),
         )
         .join('\r\n');
     await Clipboard.setData(ClipboardData(text: csv));
     if (!mounted) return;
     final box = context.findRenderObject() as RenderBox?;
-    final origin = box == null
-        ? null
-        : box.localToGlobal(Offset.zero) & box.size;
+    final origin =
+        box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     try {
       await SharePlus.instance.share(
         ShareParams(
@@ -188,10 +186,12 @@ class _PrayerScreenState extends State<PrayerScreen> {
                       const SizedBox(height: 8),
                       Text(
                         strings.prayer.title,
-                        style:
-                            Theme.of(context).textTheme.headlineLarge?.copyWith(
-                                  fontSize: constraints.maxWidth < 500 ? 26 : 32,
-                                ),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineLarge
+                            ?.copyWith(
+                              fontSize: constraints.maxWidth < 500 ? 26 : 32,
+                            ),
                       ),
                       const SizedBox(height: 7),
                       Text(
@@ -202,10 +202,9 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   );
 
                   final side = Column(
-                    crossAxisAlignment:
-                        constraints.maxWidth >= 760
-                            ? CrossAxisAlignment.end
-                            : CrossAxisAlignment.start,
+                    crossAxisAlignment: constraints.maxWidth >= 760
+                        ? CrossAxisAlignment.end
+                        : CrossAxisAlignment.start,
                     children: [
                       _NextPrayerSummary(
                         strings: strings,
@@ -352,7 +351,8 @@ class _PrayerScreenState extends State<PrayerScreen> {
                       children: [
                         const Padding(
                           padding: EdgeInsets.only(top: 1),
-                          child: SiteIcon('info', size: 16, color: AppColors.antiqueGold),
+                          child: SiteIcon('info',
+                              size: 16, color: AppColors.antiqueGold),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -445,7 +445,8 @@ class _NextPrayerSummary extends StatelessWidget {
           const SizedBox(height: 4),
           Row(
             children: [
-              const SiteIcon('notifications_active', size: 14, color: AppColors.telemetryCyan),
+              const SiteIcon('notifications_active',
+                  size: 14, color: AppColors.telemetryCyan),
               const SizedBox(width: 5),
               Text(
                 '${strings.prayer.timeLeft}: '
