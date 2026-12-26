@@ -200,7 +200,7 @@ abstract final class TawkitTimes {
         : latitude;
     const lng = longitude;
     final jd0 = julian(y, m, d);
-    final n0 = 720 - 4 * lng;
+    const n0 = 720 - 4 * lng;
     final horizon = -(0.833 + 0.0347 * math.sqrt(elevation));
     final ut = <String, double>{
       'fajr': event(jd0, lat, lng, null, -fajrAngle, -1, n0 - 360),
