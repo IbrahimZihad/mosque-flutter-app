@@ -657,7 +657,7 @@ class AppStrings {
       services: 'Verksamhet',
       support: 'Stöd Moskén',
       contact: 'Kontakt',
-      news: 'Aktuellt',
+      news: 'Nyheter',
       privacy: 'Integritet',
       more: 'Mer',
       menu: 'Meny',
@@ -723,7 +723,7 @@ class AppStrings {
       pauseSlideshow: 'Pausa automatisk bläddring',
       playSlideshow: 'Starta automatisk bläddring',
       showSlide: 'Visa post {n} av {total}',
-      newsTitle: 'Aktuellt & Verksamhet',
+      newsTitle: 'Nyheter & Verksamhet',
       newsSubtitle:
           'En öppen mötesplats för bön, kunskap och gemenskap i Halland.',
       showAllPrograms: 'Visa alla program',
@@ -912,7 +912,7 @@ class AppStrings {
       },
     ),
     announcements: AnnouncementsStrings(
-      eyebrow: 'Aktuellt',
+      eyebrow: 'Nyheter',
       title: 'Nyheter & evenemang',
       subtitle:
           'Meddelanden, aktiviteter och viktig information från Halmstads Moské.',
@@ -923,6 +923,7 @@ class AppStrings {
       startsAt: 'Startar {date}',
       categories: {
         'NYHET': 'Nyhet',
+        'VIKTIGT': 'Viktigt',
         'EVENEMANG': 'Evenemang',
         'UNDERVISNING': 'Undervisning',
         'INSAMLING': 'Insamling',
@@ -1053,7 +1054,7 @@ class AppStrings {
       contactCardText: 'Adress, öppettider och kontaktformulär.',
       privacyCard: 'Integritetspolicy',
       privacyCardText: 'Hur vi hanterar personuppgifter enligt GDPR.',
-      newsCard: 'Aktuellt',
+      newsCard: 'Nyheter',
       newsCardText: 'Nyheter, evenemang och information från moskén.',
       supportCard: 'Stöd moskén',
       supportCardText: 'Swish, Bankgiro och aktuella insamlingar.',
@@ -1340,6 +1341,7 @@ class AppStrings {
       startsAt: 'Starts {date}',
       categories: {
         'NYHET': 'News',
+        'VIKTIGT': 'Important',
         'EVENEMANG': 'Event',
         'UNDERVISNING': 'Education',
         'INSAMLING': 'Fundraising',

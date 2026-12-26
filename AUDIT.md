@@ -129,7 +129,7 @@ No source files were modified by the audit.
 
 ## 4. Verified as present / at parity (not missing)
 
-- All core public screens exist: Home, Bönetider, Koranen, Verksamhet, Stöd, Kontakt, Aktuellt, Integritetspolicy + “Mer” on mobile.
+- All core public screens exist: Home, Bönetider, Koranen, Verksamhet, Stöd, Kontakt, Nyheter, Integritetspolicy + “Mer” on mobile.
 - SV/EN dictionaries, local persistence (`shared_preferences`), responsive phone/tablet/desktop layouts, gold/navy glass styling, background image, logo, bundled fonts (`PlusJakartaSans`, `JetBrainsMono`, `Amiri`), and branded app icons on Android/iOS/Web.
 - Quran dataset matches the site exactly: **9 surahs / 324 ayahs**, SV + EN translations and `everyayah.com` audio URLs; transliteration toggle, 3 font sizes, per-ayah/sequential audio playback, progress bar and auto-scroll.
 - 12 inspiration items, 3 announcements, 6 service programs, 2 donation campaigns, Swish/Bankgiro details, org number, address, Jumu'ah/Khutbah times, visitor guide, 12-section GDPR policy — all match the seeded reference content.

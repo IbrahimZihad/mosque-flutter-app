@@ -14,6 +14,18 @@ abstract final class SiteContent {
     const day = Duration(days: 1);
     return [
       Announcement(
+        id: 'official-mobile-app',
+        titleSv: 'Viktig information: Halmstads Moskés officiella mobilapp',
+        titleEn: 'Important notice: Halmstad Mosque’s official mobile app',
+        bodySv:
+            'Från och med idag är detta Halmstads Moskés officiella mobilapp. Här hittar du bönetider, nyheter och information om moskéns verksamhet.',
+        bodyEn:
+            'From today onward, this is the official mobile app for Halmstad Mosque. Find prayer times, news and information about the mosque’s activities here.',
+        category: 'VIKTIGT',
+        pinned: true,
+        startsAt: now,
+      ),
+      Announcement(
         id: 'ramadan-opening-hours',
         titleSv: 'Nya öppettider inför Ramadan',
         titleEn: 'New opening hours ahead of Ramadan',

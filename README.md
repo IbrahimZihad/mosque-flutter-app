@@ -13,7 +13,7 @@ iPad/iPod och webben.
 - **Koranen** – utvalda suror med arabisk text, translitterering och svensk
   översättning. Recitation streamas från `everyayah.com`.
 - **Verksamhet** – koranskola, studiebesök, vigsel, ungdomsverksamhet m.m.
-- **Aktuellt** – nyheter och evenemang med kategori, datum och fastnåling.
+- **Nyheter** – nyheter och evenemang med kategori, datum och fastnåling.
 - **Stöd** – Swish, Bankgiro, månadsgivande och pågående insamlingar.
 - **Kontakt** – kontaktformulär som skapar ett `mailto:`-utkast, karta,
   adress, öppettider och besöksguide.

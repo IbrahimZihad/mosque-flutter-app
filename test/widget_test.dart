@@ -72,9 +72,13 @@ void main() {
   });
 
   test('announcement filtering respects publication and schedule', () {
-    final now = DateTime(2026, 12, 26, 12);
+    final notice = SiteContent.announcements
+        .singleWhere((item) => item.id == 'official-mobile-app');
+    final now = notice.startsAt!.add(const Duration(seconds: 1));
     final active = SiteContent.activeAnnouncements(now);
 
+    expect(active.first, notice);
+    expect(notice.category, 'VIKTIGT');
     expect(
       active.every((item) =>
           item.published &&
