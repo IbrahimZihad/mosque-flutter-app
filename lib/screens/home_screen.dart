@@ -242,28 +242,32 @@ class _HomeHero extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             if (constraints.maxWidth >= 860) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(flex: 3, child: nextCard),
-                  const SizedBox(width: 14),
-                  Expanded(flex: 6, child: countdown),
-                  const SizedBox(width: 14),
-                  Expanded(flex: 3, child: sunrise),
-                ],
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(flex: 3, child: nextCard),
+                    const SizedBox(width: 14),
+                    Expanded(flex: 6, child: countdown),
+                    const SizedBox(width: 14),
+                    Expanded(flex: 3, child: sunrise),
+                  ],
+                ),
               );
             }
             return Column(
               children: [
                 countdown,
                 const SizedBox(height: 12),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: nextCard),
-                    const SizedBox(width: 10),
-                    Expanded(child: sunrise),
-                  ],
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: nextCard),
+                      const SizedBox(width: 10),
+                      Expanded(child: sunrise),
+                    ],
+                  ),
                 ),
               ],
             );

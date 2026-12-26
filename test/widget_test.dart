@@ -8,6 +8,7 @@ import 'package:halmstad_moske/core/formatters.dart';
 import 'package:halmstad_moske/data/prayer_service.dart';
 import 'package:halmstad_moske/data/site_content.dart';
 import 'package:halmstad_moske/models/prayer.dart';
+import 'package:halmstad_moske/screens/home_screen.dart';
 import 'package:halmstad_moske/screens/more_screen.dart';
 
 void main() {
@@ -104,5 +105,36 @@ void main() {
 
     expect(find.text('More'), findsOneWidget);
     expect(find.text('Contact & visit'), findsOneWidget);
+  });
+
+  testWidgets('Home prayer cards lay out at desktop and tablet widths',
+      (WidgetTester tester) async {
+    tester.view.devicePixelRatio = 1;
+    for (final size in [const Size(800, 800), const Size(1280, 800)]) {
+      tester.view.physicalSize = size;
+      final controller = AppController.inMemory();
+
+      await tester.pumpWidget(
+        AppScope(
+          controller: controller,
+          child: MaterialApp(
+            theme: AppTheme.dark(),
+            home: HomeScreen(
+              onNavigate: (_) {},
+              onOpenSurah: (_) {},
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      controller.dispose();
+    }
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
   });
 }
