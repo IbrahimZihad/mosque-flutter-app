@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:halmstad_moske/core/app_controller.dart';
 import 'package:halmstad_moske/core/app_scope.dart';
@@ -109,6 +110,7 @@ void main() {
 
   testWidgets('Home prayer cards lay out at desktop and tablet widths',
       (WidgetTester tester) async {
+    await initializeDateFormatting('sv_SE');
     tester.view.devicePixelRatio = 1;
     for (final size in [const Size(800, 800), const Size(1280, 800)]) {
       tester.view.physicalSize = size;
