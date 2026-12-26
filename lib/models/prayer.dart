@@ -92,6 +92,7 @@ class TimelinePrayer {
     required this.iqamah,
     required this.khutbah,
     required this.instant,
+    required this.iqamahInstant,
     required this.isFriday,
   });
 
@@ -101,7 +102,22 @@ class TimelinePrayer {
   final String? iqamah;
   final String? khutbah;
   final DateTime instant;
+  final DateTime iqamahInstant;
   final bool isFriday;
+}
+
+enum PrayerCountdownPhase { adhan, iqamah, preparation, none }
+
+class PrayerCountdown {
+  const PrayerCountdown({
+    required this.prayer,
+    required this.phase,
+    required this.remainingSeconds,
+  });
+
+  final TimelinePrayer? prayer;
+  final PrayerCountdownPhase phase;
+  final int remainingSeconds;
 }
 
 class PrayerSettings {

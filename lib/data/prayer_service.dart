@@ -1,9 +1,9 @@
-import 'package:adhan_dart/adhan_dart.dart';
 import 'package:hijri/hijri_calendar.dart';
 
 import '../core/formatters.dart';
 import '../models/prayer.dart';
 import 'prayer_reference.dart';
+import 'tawkit_times.dart';
 
 class HijriDateInfo {
   const HijriDateInfo({
@@ -64,88 +64,36 @@ abstract final class PrayerService {
 
   static String _pad(int value) => value.toString().padLeft(2, '0');
 
-  static DateTime _lastSundayUtc(int year, int month) {
-    final lastDay = DateTime.utc(year, month + 1, 0);
-    final daysBack = lastDay.weekday % 7;
-    return DateTime.utc(year, month, lastDay.day - daysBack, 1);
-  }
-
-  static Duration stockholmOffsetAt(DateTime utc) {
-    final moment = utc.toUtc();
-    final year = moment.year;
-    final dstStart = _lastSundayUtc(year, 3);
-    final dstEnd = _lastSundayUtc(year, 10);
-    final isSummer = !moment.isBefore(dstStart) && moment.isBefore(dstEnd);
-    return Duration(hours: isSummer ? 2 : 1);
-  }
+  static Duration stockholmOffsetAt(DateTime utc) =>
+      StockholmClock.offsetAt(utc);
 
   /// Väggklockan i Stockholm för ett givet UTC-ögonblick.
-  static DateTime wallTimeOf(DateTime utc) =>
-      utc.toUtc().add(stockholmOffsetAt(utc));
+  static DateTime wallTimeOf(DateTime utc) => StockholmClock.wallTimeOf(utc);
 
-  static DateTime nowUtc() => DateTime.now().toUtc();
+  static DateTime nowUtc() => StockholmClock.nowUtc();
 
-  static DateTime nowWall() => wallTimeOf(nowUtc());
+  static DateTime nowWall() => StockholmClock.nowWall();
 
   static String todayKey([DateTime? nowUtcValue]) =>
-      dateKeyOf(wallTimeOf(nowUtcValue ?? nowUtc()));
+      StockholmClock.todayKey(nowUtcValue);
 
-  static DateTime wallToUtc(String dateKey, String time) {
-    final date = parseDateKey(dateKey);
-    final parts = time.split(':');
-    final hour = int.parse(parts[0]);
-    final minute = int.parse(parts[1]);
-    final wall = DateTime.utc(date.year, date.month, date.day, hour, minute);
-    var offset = stockholmOffsetAt(wall);
-    var instant = wall.subtract(offset);
-    final secondOffset = stockholmOffsetAt(instant);
-    if (secondOffset != offset) {
-      instant = wall.subtract(secondOffset);
-    }
-    return instant;
-  }
+  static DateTime wallToUtc(String dateKey, String time) =>
+      StockholmClock.wallToUtc(dateKey, time);
 
-  static String _formatWall(DateTime utc) {
-    final wall = wallTimeOf(utc);
-    return '${_pad(wall.hour)}:${_pad(wall.minute)}';
-  }
-
-  static CalculationParameters _parameters() {
-    final params = CalculationMethodParameters.muslimWorldLeague();
-    params.madhab = Madhab.shafi;
-    params.highLatitudeRule = HighLatitudeRule.twilightAngle;
-    params.adjustments = {
-      Prayer.fajr: 23,
-      Prayer.sunrise: 0,
-      Prayer.dhuhr: -1,
-      Prayer.asr: 0,
-      Prayer.maghrib: 0,
-      Prayer.isha: -15,
-    };
-    return params;
-  }
-
+  /// Moskéns publicerade referenstider har företräde; övriga datum beräknas med
+  /// samma Tawkit ISNA-metod och minutsjusteringar som webbplatsens widget.
   static RefTimes _computeBaseTimes(String dateKey) {
     final exact = referenceTimetable[dateKey];
     if (exact != null) return exact;
 
-    final template = monthlyTemplate[dateKey.substring(5)];
-    if (template != null) return template;
-
-    final date = parseDateKey(dateKey);
-    final times = PrayerTimes(
-      coordinates: Coordinates(settings.latitude, settings.longitude),
-      date: DateTime(date.year, date.month, date.day),
-      calculationParameters: _parameters(),
-    );
-
+    final tawkit = TawkitTimes.dayForKey(dateKey);
     return RefTimes(
-      fajr: _formatWall(times.fajr),
-      sunrise: _formatWall(times.sunrise),
-      dhuhr: _formatWall(times.dhuhr),
-      asr: _formatWall(times.asr),
-      maghrib: _formatWall(times.maghrib),
-      isha: _formatWall(times.isha),
+      fajr: tawkit.fajrText,
+      sunrise: tawkit.sunriseText,
+      dhuhr: tawkit.dhuhrText,
+      asr: tawkit.asrText,
+      maghrib: tawkit.maghribText,
+      isha: tawkit.ishaText,
     );
   }
 
@@ -237,11 +185,13 @@ abstract final class PrayerService {
             iqamah: slot.iqamah,
             khutbah: null,
             instant: wallToUtc(dateKey, slot.adhan),
+            iqamahInstant: wallToUtc(dateKey, slot.iqamah ?? slot.adhan),
             isFriday: day.isFriday,
           ),
         );
       }
       if (day.isFriday) {
+        final jumuahInstant = wallToUtc(dateKey, day.jumuah.iqamah);
         result.add(
           TimelinePrayer(
             key: TimelineKey.jumuah,
@@ -249,7 +199,8 @@ abstract final class PrayerService {
             time: day.jumuah.iqamah,
             iqamah: day.jumuah.iqamah,
             khutbah: day.jumuah.khutbah,
-            instant: wallToUtc(dateKey, day.jumuah.iqamah),
+            instant: jumuahInstant,
+            iqamahInstant: jumuahInstant,
             isFriday: true,
           ),
         );
@@ -271,6 +222,51 @@ abstract final class PrayerService {
     if (prayer == null) return 0;
     final seconds = prayer.instant.difference(now).inSeconds;
     return seconds < 0 ? 0 : seconds;
+  }
+
+  /// Motsvarar webbplatsens getPrayerCountdown (useNow.ts):
+  /// nedräkning till adhan, sedan till iqamah, därefter 10 minuter
+  /// förberedelse innan nästa bön.
+  static PrayerCountdown countdown(List<TimelinePrayer> timeline, DateTime now) {
+    for (var i = timeline.length - 1; i >= 0; i--) {
+      final prayer = timeline[i];
+      final adhan = prayer.instant;
+      if (adhan.isAfter(now)) continue;
+
+      final iqamah = prayer.iqamahInstant.isBefore(adhan)
+          ? adhan
+          : prayer.iqamahInstant;
+      final preparationEnds = iqamah.add(const Duration(minutes: 10));
+      if (!now.isBefore(preparationEnds)) continue;
+
+      if (now.isBefore(iqamah)) {
+        final seconds = iqamah.difference(now).inSeconds;
+        return PrayerCountdown(
+          prayer: prayer,
+          phase: PrayerCountdownPhase.iqamah,
+          remainingSeconds: seconds < 0 ? 0 : seconds,
+        );
+      }
+      return PrayerCountdown(
+        prayer: prayer,
+        phase: PrayerCountdownPhase.preparation,
+        remainingSeconds: 0,
+      );
+    }
+
+    final next = nextPrayer(timeline, now);
+    if (next == null) {
+      return const PrayerCountdown(
+        prayer: null,
+        phase: PrayerCountdownPhase.none,
+        remainingSeconds: 0,
+      );
+    }
+    return PrayerCountdown(
+      prayer: next,
+      phase: PrayerCountdownPhase.adhan,
+      remainingSeconds: secondsUntil(next, now),
+    );
   }
 
   static bool hasPassed(String dateKey, String time, DateTime now) {
