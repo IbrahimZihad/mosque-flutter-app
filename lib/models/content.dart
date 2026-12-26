@@ -7,6 +7,7 @@ class Announcement {
     required this.bodyEn,
     required this.category,
     required this.pinned,
+    this.published = true,
     this.startsAt,
     this.endsAt,
   });
@@ -18,6 +19,7 @@ class Announcement {
   final String bodyEn;
   final String category;
   final bool pinned;
+  final bool published;
   final DateTime? startsAt;
   final DateTime? endsAt;
 

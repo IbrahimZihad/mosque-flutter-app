@@ -50,6 +50,17 @@ class _HomeScreenState extends State<HomeScreen> {
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (TickerMode.of(context)) {
+      _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    } else {
+      _ticker?.cancel();
+      _ticker = null;
+    }
+  }
+
   void _loadTimeline() {
     _todayKey = PrayerService.todayKey(_nowUtc);
     _today = PrayerService.resolveDay(_todayKey);
@@ -525,7 +536,12 @@ class _PrayerTiles extends StatelessWidget {
         detail: fill(strings.home.khutbahAt, {'time': today.jumuah.khutbah}),
         accent: true,
         active: isNextToday && next!.key == TimelineKey.jumuah,
-        passed: false,
+        passed: todayKey == PrayerService.todayKey(nowUtc) &&
+            PrayerService.hasPassed(
+              todayKey,
+              today.jumuah.iqamah,
+              nowUtc,
+            ),
         fullWidthOnPhone: true,
       ),
     ];

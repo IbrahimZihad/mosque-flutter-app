@@ -48,6 +48,17 @@ class _PrayerScreenState extends State<PrayerScreen> {
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (TickerMode.of(context)) {
+      _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    } else {
+      _ticker?.cancel();
+      _ticker = null;
+    }
+  }
+
   void _tick() {
     if (!mounted) return;
     final now = PrayerService.nowUtc();

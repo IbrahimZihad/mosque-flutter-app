@@ -87,9 +87,11 @@ class AppFooter extends StatelessWidget {
                 children: [
                   _FooterLink(
                     label: SiteContent.footerEmail,
-                    onTap: () => launchUrl(
-                      Uri(scheme: 'mailto', path: SiteContent.footerEmail),
-                    ),
+                    onTap: () async {
+                      await launchUrl(
+                        Uri(scheme: 'mailto', path: SiteContent.footerEmail),
+                      );
+                    },
                   ),
                   _FooterLink(
                     label: strings.nav.contact,

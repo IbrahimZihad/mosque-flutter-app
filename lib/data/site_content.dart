@@ -290,7 +290,10 @@ abstract final class SiteContent {
   static List<Announcement> activeAnnouncements([DateTime? now]) {
     final moment = now ?? DateTime.now();
     return announcements
-        .where((item) => item.endsAt == null || item.endsAt!.isAfter(moment))
+        .where((item) =>
+            item.published &&
+            (item.startsAt == null || !item.startsAt!.isAfter(moment)) &&
+            (item.endsAt == null || item.endsAt!.isAfter(moment)))
         .toList(growable: false)
       ..sort((a, b) {
         if (a.pinned != b.pinned) return a.pinned ? -1 : 1;

@@ -37,6 +37,17 @@ class _InspirationSlideshowState extends State<InspirationSlideshow> {
     _startTimer();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (TickerMode.of(context) && _playing) {
+      _startTimer();
+    } else {
+      _timer?.cancel();
+      _timer = null;
+    }
+  }
+
   void _startTimer() {
     _timer?.cancel();
     if (!_playing) return;

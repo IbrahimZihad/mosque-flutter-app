@@ -6,6 +6,7 @@ import 'package:halmstad_moske/core/app_scope.dart';
 import 'package:halmstad_moske/core/app_theme.dart';
 import 'package:halmstad_moske/core/formatters.dart';
 import 'package:halmstad_moske/data/prayer_service.dart';
+import 'package:halmstad_moske/data/site_content.dart';
 import 'package:halmstad_moske/models/prayer.dart';
 import 'package:halmstad_moske/screens/more_screen.dart';
 
@@ -56,6 +57,29 @@ void main() {
         13,
       );
     });
+
+    test('marks Jumuah as passed after its iqamah', () {
+      const dateKey = '2026-11-06';
+      const iqamah = '12:15';
+      final before = PrayerService.wallToUtc(dateKey, '12:14');
+      final after = PrayerService.wallToUtc(dateKey, '12:16');
+
+      expect(PrayerService.hasPassed(dateKey, iqamah, before), isFalse);
+      expect(PrayerService.hasPassed(dateKey, iqamah, after), isTrue);
+    });
+  });
+
+  test('announcement filtering respects publication and schedule', () {
+    final now = DateTime(2026, 12, 26, 12);
+    final active = SiteContent.activeAnnouncements(now);
+
+    expect(
+      active.every((item) =>
+          item.published &&
+          (item.startsAt == null || !item.startsAt!.isAfter(now)) &&
+          (item.endsAt == null || item.endsAt!.isAfter(now))),
+      isTrue,
+    );
   });
 
   testWidgets('More screen switches language through AppController',
